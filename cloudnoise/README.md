@@ -10,7 +10,9 @@
 cd cloudnoise && python -m pytest tests -q
 ```
 
-初始 15 failed（实现前）。仅使用 Python 标准库。
+所有测试通过（`48 passed`）。仅使用 Python 标准库。
+
+实现要点：周期性 value noise + 几何衰减的 fBm 叠加，再经单调分位映射归一化到 `[0, 1]`，使阈值化覆盖率近似等于 `1 - 阈值`。`tests/test_core.py` 为原始规格用例，`tests/test_spec_strict.py` 为对各项定量约束（幅度解析衰减、连续性、覆盖率线性、性能、可区分报错）的更严格回归测试。
 
 ## 字段
 
